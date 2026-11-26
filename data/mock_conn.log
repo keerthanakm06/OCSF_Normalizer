@@ -1,0 +1,22 @@
+#separator \x09
+#set_separator	,
+#empty_field	(empty)
+#unset_field	-
+#path	conn
+#open	2026-01-10-10-03-05
+#fields	ts	uid	id.orig_h	id.orig_p	id.resp_h	id.resp_p	proto	service	duration	orig_bytes	resp_bytes	conn_state	local_orig	local_resp	missed_bytes	history	orig_pkts	orig_ip_bytes	resp_pkts	resp_ip_bytes	tunnel_parents
+#types	time	string	addr	port	addr	port	enum	string	interval	count	count	string	bool	bool	count	string	count	count	count	count	set[string]
+1768039380.000000	C12345	192.168.1.10	51520	8.8.8.8	443	tcp	ssl	0.500000	100	200	SF	-	-	0	ShADadfF	2	160	2	240	-
+1768039380.000000	C20001	192.168.1.10	51521	8.8.8.8	443	tcp	ssl	0.500000	100	200	SF	-	-	0	ShADadfF	2	160	2	240	-
+1768039560.000000	C30001	192.168.1.10	51530	8.8.8.8	443	tcp	ssl	0.500000	100	200	SF	-	-	0	ShADadfF	2	160	2	240	-
+1768039380.000000	C40001	192.168.1.10	51522	8.8.8.8	443	tcp	ssl	0.500000	100	200	SF	-	-	0	ShADadfF	2	160	2	240	-
+1768039440.000000	C50001	192.168.1.10	51523	8.8.8.8	80	tcp	http	0.500000	100	200	SF	-	-	0	ShADadfF	2	160	2	240	-
+1768039500.000000	C50002	192.168.1.10	51524	8.8.8.8	443	tcp	ssl	0.500000	100	200	SF	-	-	0	ShADadfF	2	160	2	240	-
+1768039380.000000	C60001	192.168.1.10	51525	8.8.8.8	443	tcp	ssl	0.500000	100	200	SF	-	-	0	ShADadfF	2	160	2	240	-
+1768039380.000000	C70001	192.168.1.10	51526	8.8.8.8	443	tcp	ssl	0.500000	100	200	SF	-	-	0	ShADadfF	2	160	2	240	-
+1768039380.000000	C80001	192.168.1.10	51527	8.8.8.8	443	tcp	ssl	0.500000	100	200	SF	-	-	0	ShADadfF	2	160	2	240	-
+1768039380.000000	C90001	192.168.1.10	51528	8.8.8.8	443	tcp	ssl	0.500000	100	200	SF	-	-	0	ShADadfF	2	160	2	240	-
+1768039380.000000	C91001	192.168.1.10	51529	8.8.8.8	443	tcp	ssl	0.500000	100	200	SF	-	-	0	ShADadfF	2	160	2	240	-
+1768039380.000000	CNOPE	192.168.1.10	51599	8.8.8.8	443	tcp	ssl	0.500000	100	200	SF	-	-	0	ShADadfF	2	160	2	240	-
+1768039380.000000	-	192.168.1.10	51599	8.8.8.8	443	tcp	ssl	0.500000	100	200	SF	-	-	0	ShADadfF	2	160	2	240	-
+1768039380.000000	CBADFIELDS	192.168.1.10	51598	8.8.8.8	443	tcp	ssl	0.500000	100	200	SF	-	-	0	ShADadfF	2	160	2	240	-	EXTRA

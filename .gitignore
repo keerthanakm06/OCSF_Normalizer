@@ -1,0 +1,26 @@
+# Dependencies and build output
+node_modules/
+dist/
+frontend/dist/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Python / test caches
+.pytest_cache/
+__pycache__/
+*.py[cod]
+coverage/
+
+# Local/generated files not needed in the repository
+session-*.md
+Task 2.pdf
+data/metasploit_logonpasswords_lsass_memory_dump - Copy.json
+
+# Editor / OS files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
