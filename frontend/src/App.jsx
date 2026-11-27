@@ -133,6 +133,21 @@ export default function App() {
     }
   }
 
+  function downloadEvents() {
+    if (!events.length) return;
+    const blob = new Blob([JSON.stringify(events, null, 2)], {
+      type: "application/json",
+    });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "normalized-events.json";
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+  }
+
   async function queryTree(targetUid = uid) {
     const requestedUid = String(targetUid ?? "").trim();
     if (!requestedUid) {
@@ -306,9 +321,19 @@ export default function App() {
             type="button"
             onClick={() => setShowJson((value) => !value)}
             disabled={!events.length}
-            style={{ marginBottom: 12 }}
+            style={{ marginBottom: 12, marginRight: 8 }}
           >
             {showJson ? "Hide" : "Show"} OCSF JSON
+          </button>
+          <button
+            type="button"
+            onClick={downloadEvents}
+            disabled={!events.length}
+            data-testid="download-normalized-events"
+            aria-label="Download currently loaded normalized events as a .json file"
+            style={{ marginBottom: 12 }}
+          >
+            Download JSON
           </button>
           {showJson && (
             <pre
