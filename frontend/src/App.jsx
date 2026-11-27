@@ -86,6 +86,7 @@ export default function App() {
   const [counts, setCounts] = useState(null);
   const [skippedIds, setSkippedIds] = useState(null);
   const [correlations, setCorrelations] = useState([]);
+  const [showJson, setShowJson] = useState(false);
 
   const graph = useMemo(
     () => (tree?.process_tree ? createGraph(tree.process_tree) : { nodes: [], edges: [] }),
@@ -301,6 +302,30 @@ export default function App() {
 
         <section className="panel">
           <h2>4. Normalized OCSF events ({eventsTotal || events.length})</h2>
+          <button
+            type="button"
+            onClick={() => setShowJson((value) => !value)}
+            disabled={!events.length}
+            style={{ marginBottom: 12 }}
+          >
+            {showJson ? "Hide" : "Show"} OCSF JSON
+          </button>
+          {showJson && (
+            <pre
+              style={{
+                maxHeight: 400,
+                overflow: "auto",
+                padding: 12,
+                background: "#111827",
+                color: "#e5e7eb",
+                borderRadius: 8,
+                fontSize: 12,
+                marginBottom: 12,
+              }}
+            >
+              {JSON.stringify(events, null, 2)}
+            </pre>
+          )}
           {eventsTotal > events.length && (
             <p className="hint">
               Showing the first {events.length} of {eventsTotal} normalized
